@@ -2,30 +2,24 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "StsIdentity",
-      "Effect": "Allow",
-      "Action": ["sts:GetCallerIdentity"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "Ec2HttpUploadDeploy",
+      "Sid": "ReadTargetInstance",
       "Effect": "Allow",
       "Action": [
-        "ec2:AuthorizeSecurityGroupIngress",
-        "ec2:CreateSecurityGroup",
-        "ec2:CreateTags",
         "ec2:DescribeInstances",
-        "ec2:DescribeSecurityGroups",
-        "ec2:DescribeVpcs",
-        "ec2:RunInstances"
+        "ec2:DescribeInstanceStatus"
       ],
       "Resource": "*"
     },
     {
-      "Sid": "ReadAmazonLinuxAmiParameter",
+      "Sid": "RunSsmDeployCommands",
       "Effect": "Allow",
-      "Action": ["ssm:GetParameter"],
-      "Resource": "arn:aws:ssm:*::parameter/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+      "Action": [
+        "ssm:SendCommand",
+        "ssm:GetCommandInvocation",
+        "ssm:ListCommandInvocations",
+        "ssm:ListCommands"
+      ],
+      "Resource": "*"
     }
   ]
 }
